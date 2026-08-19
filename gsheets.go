@@ -26,7 +26,7 @@ func ReadRange(ctx context.Context, spreadsheetID, rng string) ([][]interface{},
 	if err != nil {
 		return nil, err
 	}
-	resp, err := svc.Spreadsheets.Values.Get(spreadsheetID, rng).Do()
+	resp, err := svc.Spreadsheets.Values.Get(spreadsheetID, rng).Context(ctx).Do()
 	if err != nil {
 		return nil, err
 	}
@@ -40,7 +40,7 @@ func WriteRange(ctx context.Context, spreadsheetID, rng string, values [][]inter
 		return 0, err
 	}
 	resp, err := svc.Spreadsheets.Values.Update(spreadsheetID, rng, &sheets.ValueRange{Values: values}).
-		ValueInputOption("USER_ENTERED").Do()
+		ValueInputOption("USER_ENTERED").Context(ctx).Do()
 	if err != nil {
 		return 0, err
 	}
@@ -54,7 +54,7 @@ func AppendRows(ctx context.Context, spreadsheetID, rng string, values [][]inter
 		return 0, err
 	}
 	resp, err := svc.Spreadsheets.Values.Append(spreadsheetID, rng, &sheets.ValueRange{Values: values}).
-		ValueInputOption("USER_ENTERED").Do()
+		ValueInputOption("USER_ENTERED").Context(ctx).Do()
 	if err != nil {
 		return 0, err
 	}
@@ -72,7 +72,7 @@ func CreateSpreadsheet(ctx context.Context, title string) (string, error) {
 	}
 	ss, err := svc.Spreadsheets.Create(&sheets.Spreadsheet{
 		Properties: &sheets.SpreadsheetProperties{Title: title},
-	}).Do()
+	}).Context(ctx).Do()
 	if err != nil {
 		return "", err
 	}
@@ -85,7 +85,7 @@ func ListTabs(ctx context.Context, spreadsheetID string) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	ss, err := svc.Spreadsheets.Get(spreadsheetID).Fields("sheets.properties.title").Do()
+	ss, err := svc.Spreadsheets.Get(spreadsheetID).Fields("sheets.properties.title").Context(ctx).Do()
 	if err != nil {
 		return nil, err
 	}
